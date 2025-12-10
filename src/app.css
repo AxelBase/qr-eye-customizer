@@ -1,0 +1,206 @@
+/* src/app.css */
+
+/* --- Variables & Theme Setup --- */
+:root {
+  /* Core Brand Colors */
+  --brand-violet: #4A192C;
+  --brand-violet-light: #7a2b49;
+  --brand-accent: #d66ba0;
+  
+  /* Light Mode Defaults */
+  --bg-color: #f8f0f4;
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 8px 32px 0 rgba(74, 25, 44, 0.1);
+  
+  --text-main: #2c2c2c;
+  --text-muted: #5e4b52;
+  --input-bg: rgba(255, 255, 255, 0.8);
+  
+  --blob-color-1: #eacbd6; /* Soft pink */
+  --blob-color-2: #cfb1bd; /* Soft violet */
+  
+  --radius-lg: 30px;
+  --radius-sm: 15px;
+}
+
+/* --- Dark Mode Overrides --- */
+[data-bs-theme="dark"] {
+  --bg-color: #1a0910; /* Very dark violet/black */
+  --glass-bg: rgba(20, 5, 10, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  
+  --text-main: #f0e6ea;
+  --text-muted: #b09ba3;
+  
+  --input-bg: rgba(40, 15, 25, 0.5);
+  
+  --brand-violet: #d66ba0; /* Lighter for dark mode visibility */
+  --brand-violet-light: #ff8cc0;
+  
+  --blob-color-1: #4a192c;
+  --blob-color-2: #2d0f1b;
+}
+
+/* --- Global Settings --- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--text-main); /* Changed from fixed violet to allow dark mode */
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* --- Animated Background Blobs --- */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  width: 70vw;
+  height: 70vw;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(80px);
+  opacity: 0.7;
+  animation: floatBlob 25s infinite alternate ease-in-out;
+  transition: background-color 0.5s ease;
+}
+
+body::before {
+  background: var(--blob-color-1);
+  top: -20%;
+  left: -20%;
+}
+
+body::after {
+  background: var(--blob-color-2);
+  bottom: -20%;
+  right: -20%;
+  animation-delay: -5s;
+}
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(50px, 50px) rotate(10deg); }
+}
+
+/* --- Glassmorphism Utilities --- */
+.glass, .glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: var(--text-main);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-card {
+  border-radius: var(--radius-lg);
+}
+
+.glass-card:hover {
+  transform: translateY(-5px) scale(1.005);
+  box-shadow: 0 15px 45px rgba(74, 25, 44, 0.15);
+  border-color: rgba(255,255,255, 1);
+}
+
+/* --- Buttons --- */
+.btn {
+  border-radius: 50px;
+  padding: 10px 25px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--brand-violet);
+  border: none;
+  color: white; /* Always white on the primary button */
+  box-shadow: 0 4px 15px rgba(74, 25, 44, 0.3);
+}
+
+/* In dark mode, ensure text on button is readable against the lighter violet */
+[data-bs-theme="dark"] .btn-primary {
+    color: #1a0910; 
+}
+
+.btn-primary:hover, .btn-primary:active {
+  background: var(--brand-violet-light);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(74, 25, 44, 0.4);
+}
+
+/* --- Inputs --- */
+.form-control, .form-select {
+  background-color: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  padding: 12px 15px;
+  transition: all 0.3s;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: var(--bg-color);
+  border-color: var(--brand-violet);
+  box-shadow: 0 0 0 4px rgba(74, 25, 44, 0.15);
+  color: var(--text-main);
+}
+
+/* --- Navbar Specifics --- */
+.nav-link {
+  color: var(--text-muted) !important;
+  font-weight: 600;
+  transition: color 0.3s;
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+}
+
+.nav-link:hover {
+  color: var(--brand-violet) !important;
+  background: rgba(255,255,255,0.2);
+}
+
+/* --- QR Canvas Container --- */
+#qrContainer {
+  background: white; /* Always white so QR scans properly */
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  display: inline-block;
+}
+
+/* --- Toggle Button --- */
+.theme-toggle-btn {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.theme-toggle-btn:hover {
+  background: var(--glass-border);
+  transform: rotate(15deg);
+}
