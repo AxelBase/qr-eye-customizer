@@ -1,0 +1,1 @@
+import{o,p as u,H as p,i as t,v as _,C as g,w as a,x as l,y as d,z as v}from"./BwbRAkHK.js";function E(n,r){let s=null,y=t;var i;if(t){s=v;for(var e=_(document.head);e!==null&&(e.nodeType!==g||e.data!==n);)e=a(e);if(e===null)l(!1);else{var f=a(e);e.remove(),d(f)}}t||(i=document.head.appendChild(o()));try{u(()=>r(i),p)}finally{y&&(l(!0),d(s))}}export{E as h};

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://axelbase.github.io/qr-eye-customizer/sitemap.xml
+Sitemap: https://qr-eye-customizer.vercel.app/sitemap.xml
